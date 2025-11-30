@@ -1,0 +1,379 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: #e5e7eb;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 3px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.header {
+    background: #374151;
+    color: white;
+    padding: 32px 40px;
+    border-bottom: 2px solid #4b5563;
+}
+
+.header h1 {
+    font-size: 24px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+}
+
+.header p {
+    font-size: 14px;
+    margin-bottom: 18px;
+    color: #d1d5db;
+    font-weight: 400;
+}
+
+.content {
+    padding: 36px 40px;
+}
+
+.section {
+    background: #f9fafb;
+    padding: 26px;
+    margin-bottom: 22px;
+    border-radius: 3px;
+    border-left: 3px solid #6b7280;
+}
+
+.section h2 {
+    color: #111827;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.step-number {
+    background: #6b7280;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.help-text {
+    color: #6b7280;
+    margin-bottom: 13px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+textarea {
+    width: 100%;
+    padding: 10px 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 3px;
+    font-size: 13px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    resize: vertical;
+    min-height: 105px;
+    transition: border-color 0.15s;
+    background: #ffffff;
+    color: #111827;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #6b7280;
+}
+
+button {
+    background: #4b5563;
+    color: white;
+    border: none;
+    padding: 9px 17px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.15s;
+}
+
+button:hover {
+    background: #374151;
+}
+
+button:active {
+    transform: translateY(0.5px);
+}
+
+button:disabled {
+    background: #d1d5db;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: #94a3b8;
+}
+
+.btn-secondary:hover {
+    background: #64748b;
+}
+
+.btn-cancel {
+    background: #9ca3af;
+}
+
+.btn-cancel:hover {
+    background: #6b7280;
+}
+
+.btn-primary {
+    background: #1f2937;
+}
+
+.btn-primary:hover {
+    background: #111827;
+}
+
+.message {
+    margin-top: 13px;
+    padding: 11px 13px;
+    border-radius: 3px;
+    display: none;
+    font-size: 13px;
+    border-left: 3px solid transparent;
+}
+
+.message.success {
+    background: #d1fae5;
+    color: #065f46;
+    border-left-color: #10b981;
+    display: block;
+}
+
+.message.error {
+    background: #fee2e2;
+    color: #991b1b;
+    border-left-color: #ef4444;
+    display: block;
+}
+
+.message.info {
+    background: #dbeafe;
+    color: #1e40af;
+    border-left-color: #3b82f6;
+    display: block;
+}
+
+.progress-container {
+    margin-top: 17px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 26px;
+    background: #e5e7eb;
+    border-radius: 2px;
+    overflow: hidden;
+    border: 1px solid #d1d5db;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #4b5563;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 500;
+    font-size: 12px;
+    transition: width 0.25s ease;
+    width: 0%;
+}
+
+.status {
+    margin-top: 8px;
+    text-align: center;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.archivos-lista {
+    margin-top: 17px;
+}
+
+.archivo-item {
+    background: white;
+    padding: 15px 17px;
+    margin-bottom: 9px;
+    border-radius: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #d1d5db;
+    transition: border-color 0.15s;
+}
+
+.archivo-item:hover {
+    border-color: #9ca3af;
+}
+
+.archivo-info {
+    flex: 1;
+}
+
+.archivo-nombre {
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.archivo-detalles {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.archivo-acciones button {
+    padding: 7px 15px;
+    font-size: 12px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 50px auto;
+    width: 90%;
+    max-width: 800px;
+    border-radius: 3px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    background: #374151;
+    color: white;
+    padding: 20px 26px;
+    border-bottom: 1px solid #4b5563;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.close {
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.15s;
+}
+
+.close:hover {
+    color: #d1d5db;
+}
+
+.modal-body {
+    padding: 26px;
+}
+
+.modal-body textarea {
+    min-height: 360px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 11px;
+    margin-top: 17px;
+    justify-content: flex-end;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 12px;
+    }
+
+    .header {
+        padding: 24px 20px;
+    }
+
+    .header h1 {
+        font-size: 20px;
+    }
+    
+    .content {
+        padding: 24px 20px;
+    }
+    
+    .section {
+        padding: 18px;
+    }
+    
+    .archivo-item {
+        flex-direction: column;
+        gap: 11px;
+        align-items: flex-start;
+    }
+    
+    .archivo-acciones {
+        width: 100%;
+    }
+    
+    .archivo-acciones button {
+        width: 100%;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 25px auto;
+    }
+
+    .modal-header {
+        padding: 18px 20px;
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+    
+    .modal-buttons {
+        flex-direction: column;
+    }
+    
+    .modal-buttons button {
+        width: 100%;
+    }
+}
